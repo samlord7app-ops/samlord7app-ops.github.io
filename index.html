@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>晴天藥師 — Pharmacist × Maker × Tech Lab</title>
   <meta name="description" content="晴天藥師的個人 GitHub 首頁：結合藥學視角、創客手作與數位工具的科技感實驗室。" />
+  <!-- 預載入頭像，加快首頁顯示速度 -->
+  <link rel="preload" as="image" href="avatar.webp" type="image/webp" />
   <style>
     :root {
       --bg: #040914;
@@ -455,7 +457,10 @@
           <div class="ring ring-outer"></div>
           <div class="ring ring-inner"></div>
           <div class="avatar-frame">
-            <img src="avatar.png" alt="晴天藥師頭像" />
+            <picture>
+              <source srcset="avatar.webp" type="image/webp" />
+              <img src="avatar.png" alt="晴天藥師頭像" width="256" height="256" fetchpriority="high" decoding="async" />
+            </picture>
           </div>
           <div class="float-chip chip-1">💊 藥師日常</div>
           <div class="float-chip chip-2">⚡ Maker × Code</div>
