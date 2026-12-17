@@ -7,11 +7,11 @@
   <meta name="description" content="晴天藥師的個人 GitHub 首頁：結合藥學視角、創客手作與數位工具的科技感實驗室。" />
   <style>
     :root {
-      --bg: #040914;
-      --bg-surface: rgba(12, 24, 44, 0.72);
-      --bg-surface-hover: rgba(16, 36, 66, 0.85);
-      --border: rgba(56, 189, 248, 0.18);
-      --border-glow: rgba(34, 211, 238, 0.55);
+      --bg: #030712;
+      --bg-surface: rgba(11, 22, 42, 0.72);
+      --bg-surface-hover: rgba(16, 34, 64, 0.88);
+      --border: rgba(34, 211, 238, 0.2);
+      --border-glow: rgba(34, 211, 238, 0.65);
       --ink: #f0f9ff;
       --ink-muted: #94a3b8;
       --cyan: #22d3ee;
@@ -35,35 +35,75 @@
 
     a { color: inherit; text-decoration: none; }
 
+    /* ===== 背景科技動畫（網格流動 + 光暈呼吸 + 粒子連線） ===== */
     .bg-grid {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: -3;
       background-image:
-        linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 40%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 40%, transparent 100%);
+        linear-gradient(rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+      animation: gridMove 18s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 46px 46px; }
     }
 
     .bg-orb {
       position: fixed;
       border-radius: 50%;
-      filter: blur(90px);
-      z-index: -1;
-      opacity: 0.28;
+      filter: blur(95px);
+      z-index: -2;
+      opacity: 0.3;
       pointer-events: none;
+      animation: floatOrb 12s ease-in-out infinite alternate;
     }
 
-    .orb-1 { width: 420px; height: 420px; background: var(--cyan); top: -120px; right: -80px; }
-    .orb-2 { width: 360px; height: 360px; background: var(--blue); bottom: 8%; left: -100px; }
+    .orb-1 { width: 440px; height: 440px; background: var(--cyan); top: -130px; right: -80px; }
+    .orb-2 { width: 380px; height: 380px; background: var(--blue); bottom: 6%; left: -110px; animation-delay: -5s; }
 
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-35px, 40px) scale(1.15); }
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    /* 頂部掃描光線 */
+    .scan-line {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--teal), transparent);
+      z-index: 40;
+      opacity: 0.7;
+      animation: scanMove 4s ease-in-out infinite;
+    }
+
+    @keyframes scanMove {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* ===== 導覽列 ===== */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(4, 9, 20, 0.78);
+      background: rgba(3, 7, 18, 0.78);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -94,17 +134,24 @@
       border-radius: 50%;
       background: var(--cyan);
       box-shadow: 0 0 12px var(--cyan);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
     }
 
     nav { display: flex; gap: 1.6rem; font-size: 0.92rem; color: var(--ink-muted); }
-    nav a { transition: color 0.2s ease; }
-    nav a:hover { color: var(--cyan); }
+    nav a { transition: color 0.2s ease, text-shadow 0.2s ease; }
+    nav a:hover { color: var(--cyan); text-shadow: 0 0 10px rgba(34, 211, 238, 0.55); }
 
+    /* ===== 主版面 ===== */
     main { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; }
     section { padding: 4.5rem 0; }
 
     .hero {
-      min-height: 76vh;
+      min-height: 78vh;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
       gap: 3rem;
@@ -126,6 +173,12 @@
       padding: 0.35rem 0.85rem;
       border-radius: 999px;
       margin-bottom: 1.25rem;
+      animation: badgeGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes badgeGlow {
+      0% { box-shadow: 0 0 0 rgba(34, 211, 238, 0.1); }
+      100% { box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); }
     }
 
     h1 {
@@ -136,12 +189,40 @@
       font-weight: 800;
     }
 
+    /* 漸層流光標題 */
     .gradient-text {
-      background: linear-gradient(90deg, #e0f2fe 0%, #22d3ee 50%, #14b8a6 100%);
+      background: linear-gradient(90deg, #e0f2fe 0%, #22d3ee 35%, #14b8a6 70%, #e0f2fe 100%);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      animation: shimmer 4.5s linear infinite;
     }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .typing-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1rem;
+      color: var(--cyan);
+      min-height: 1.6em;
+      margin-bottom: 1.1rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--cyan);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 0.9s infinite;
+    }
+
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 
     .hero-subtitle {
       font-size: 1.05rem;
@@ -170,30 +251,32 @@
       box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
     }
 
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(34, 211, 238, 0.6); }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--ink);
-      background: rgba(12, 24, 44, 0.5);
-    }
-
-    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(34, 211, 238, 0.65); }
 
     .btn-resume {
       border: 1px solid rgba(20, 184, 166, 0.55);
       color: #5eead4;
       background: rgba(20, 184, 166, 0.1);
+      backdrop-filter: blur(8px);
     }
 
     .btn-resume:hover {
       background: rgba(20, 184, 166, 0.22);
       border-color: #5eead4;
-      box-shadow: 0 0 18px rgba(20, 184, 166, 0.35);
+      box-shadow: 0 0 20px rgba(20, 184, 166, 0.4);
       transform: translateY(-2px);
     }
 
-    /* 純粹靜態頭像（無旋轉、無漂浮動畫） */
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--ink);
+      background: rgba(12, 24, 44, 0.5);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+
+    /* ===== 純粹靜態頭像（無任何動畫） ===== */
     .avatar-stage {
       display: flex;
       justify-content: center;
@@ -206,7 +289,7 @@
       border-radius: 50%;
       overflow: hidden;
       border: 3px solid rgba(34, 211, 238, 0.7);
-      box-shadow: 0 0 28px rgba(34, 211, 238, 0.28);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.25);
       background: #0c182c;
     }
 
@@ -218,6 +301,7 @@
       display: block;
     }
 
+    /* ===== 區塊標題與卡片 ===== */
     .section-header { margin-bottom: 2.5rem; }
     .section-label {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -240,18 +324,32 @@
       padding: 1.7rem;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.08), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
     }
 
     .glass-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-6px);
       border-color: var(--border-glow);
       background: var(--bg-surface-hover);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 22px rgba(34, 211, 238, 0.12);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 24px rgba(34, 211, 238, 0.18);
     }
+
+    .glass-card:hover::before { opacity: 1; }
 
     .card-icon {
       width: 42px;
@@ -278,7 +376,9 @@
       border: 1px solid rgba(34, 211, 238, 0.22);
       padding: 0.22rem 0.6rem;
       border-radius: 6px;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
+    .tag:hover { background: rgba(34, 211, 238, 0.2); border-color: var(--cyan); }
 
     .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
     .project-type {
@@ -303,9 +403,22 @@
 
     .project-link:hover { gap: 0.65rem; }
 
+    /* ===== 捲動淡入動畫 ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== 頁尾 ===== */
     footer {
       border-top: 1px solid var(--border);
-      background: rgba(4, 9, 20, 0.85);
+      background: rgba(3, 7, 18, 0.85);
       padding: 2.2rem 1.5rem;
       font-size: 0.88rem;
       color: var(--ink-muted);
@@ -337,9 +450,11 @@
 </head>
 <body>
 
+  <div class="scan-line"></div>
   <div class="bg-grid"></div>
   <div class="bg-orb orb-1"></div>
   <div class="bg-orb orb-2"></div>
+  <canvas id="particles"></canvas>
 
   <header>
     <div class="nav-inner">
@@ -361,6 +476,7 @@
       <div>
         <div class="status-badge">● System Online · Tech Lab</div>
         <h1>哈囉，我是 <span class="gradient-text">晴天藥師</span></h1>
+        <div class="typing-line">&gt; <span id="typed"></span><span class="cursor"></span></div>
         <p class="hero-subtitle">
           一位喜歡寫程式、玩 3D 列印與探索數位工具的藥師。這裡是我把靈感、好奇心與生活日常，轉化成互動小作品的科技基地。
         </p>
@@ -371,14 +487,15 @@
         </div>
       </div>
 
+      <!-- 靜態頭像，無動畫，直接對應 GitHub 上的 晴天頭像.png -->
       <div class="avatar-stage">
         <div class="avatar-frame">
-          <img src="avatar.png" alt="晴天藥師頭像" width="260" height="260" />
+          <img src="晴天頭像.png" alt="晴天藥師頭像" width="260" height="260" />
         </div>
       </div>
     </section>
 
-    <section id="interests">
+    <section id="interests" class="reveal">
       <div class="section-header">
         <div class="section-label">// Interests</div>
         <h2>我的喜好與日常</h2>
@@ -428,7 +545,7 @@
       </div>
     </section>
 
-    <section id="projects">
+    <section id="projects" class="reveal">
       <div class="section-header">
         <div class="section-label">// Selected Projects</div>
         <h2>放上 GitHub 的小作品</h2>
@@ -484,5 +601,94 @@
     </div>
   </footer>
 
+  <script>
+    // 1. 動態打字機標語
+    const phrases = [
+      "Pharmacist × Maker × Daily Notes",
+      "用藥師的視角，把靈感變成小工具",
+      "3D 列印・ESP32・互動網頁開發"
+    ];
+    let pIdx = 0, cIdx = 0, deleting = false;
+    const typedEl = document.getElementById("typed");
+
+    function typeLoop() {
+      const current = phrases[pIdx];
+      typedEl.textContent = deleting ? current.substring(0, cIdx--) : current.substring(0, cIdx++);
+      let speed = deleting ? 38 : 80;
+      if (!deleting && cIdx === current.length + 1) {
+        speed = 1800;
+        deleting = true;
+      } else if (deleting && cIdx < 0) {
+        deleting = false;
+        cIdx = 0;
+        pIdx = (pIdx + 1) % phrases.length;
+        speed = 320;
+      }
+      setTimeout(typeLoop, speed);
+    }
+    typeLoop();
+
+    // 2. 捲動淡入動畫
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // 3. 科技感粒子連線背景
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let width, height, dots = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const dotCount = Math.min(48, Math.floor(window.innerWidth / 28));
+    for (let i = 0; i < dotCount; i++) {
+      dots.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55,
+        r: Math.random() * 1.8 + 1
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.x < 0 || d.x > width) d.vx *= -1;
+        if (d.y < 0 || d.y > height) d.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(34, 211, 238, 0.8)";
+        ctx.fill();
+
+        for (let j = i + 1; j < dots.length; j++) {
+          const d2 = dots[j];
+          const dist = Math.hypot(d.x - d2.x, d.y - d2.y);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.moveTo(d.x, d.y);
+            ctx.lineTo(d2.x, d2.y);
+            ctx.strokeStyle = `rgba(34, 211, 238, ${0.22 * (1 - dist / 140)})`;
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
 </body>
 </html>
