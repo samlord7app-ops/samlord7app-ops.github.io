@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>晴天藥師 — Pharmacist × Maker × Tech Lab</title>
   <meta name="description" content="晴天藥師的個人 GitHub 首頁：結合藥學視角、創客手作與數位工具的科技感實驗室。" />
-  <!-- 預載入頭像，加快首頁顯示速度 -->
-  <link rel="preload" as="image" href="avatar.webp" type="image/webp" />
   <style>
     :root {
       --bg: #040914;
@@ -56,24 +54,10 @@
       z-index: -1;
       opacity: 0.28;
       pointer-events: none;
-      animation: floatOrb 14s ease-in-out infinite alternate;
     }
 
     .orb-1 { width: 420px; height: 420px; background: var(--cyan); top: -120px; right: -80px; }
-    .orb-2 { width: 360px; height: 360px; background: var(--blue); bottom: 8%; left: -100px; animation-delay: -5s; }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-30px, 35px) scale(1.12); }
-    }
-
-    #particles {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      opacity: 0.55;
-    }
+    .orb-2 { width: 360px; height: 360px; background: var(--blue); bottom: 8%; left: -100px; }
 
     header {
       position: sticky;
@@ -110,12 +94,6 @@
       border-radius: 50%;
       background: var(--cyan);
       box-shadow: 0 0 12px var(--cyan);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.85); }
     }
 
     nav { display: flex; gap: 1.6rem; font-size: 0.92rem; color: var(--ink-muted); }
@@ -126,7 +104,7 @@
     section { padding: 4.5rem 0; }
 
     .hero {
-      min-height: 78vh;
+      min-height: 76vh;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
       gap: 3rem;
@@ -165,26 +143,6 @@
       color: transparent;
     }
 
-    .typing-line {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 1rem;
-      color: var(--cyan);
-      min-height: 1.6em;
-      margin-bottom: 1.1rem;
-    }
-
-    .cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1em;
-      background: var(--cyan);
-      margin-left: 2px;
-      vertical-align: middle;
-      animation: blink 0.9s infinite;
-    }
-
-    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-
     .hero-subtitle {
       font-size: 1.05rem;
       color: var(--ink-muted);
@@ -218,7 +176,6 @@
       border: 1px solid var(--border);
       color: var(--ink);
       background: rgba(12, 24, 44, 0.5);
-      backdrop-filter: blur(8px);
     }
 
     .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
@@ -227,7 +184,6 @@
       border: 1px solid rgba(20, 184, 166, 0.55);
       color: #5eead4;
       background: rgba(20, 184, 166, 0.1);
-      backdrop-filter: blur(8px);
     }
 
     .btn-resume:hover {
@@ -237,61 +193,30 @@
       transform: translateY(-2px);
     }
 
-    .avatar-stage { display: flex; justify-content: center; align-items: center; position: relative; }
-
-    .avatar-orbit {
-      position: relative;
-      width: 290px;
-      height: 290px;
+    /* 純粹靜態頭像（無旋轉、無漂浮動畫） */
+    .avatar-stage {
       display: flex;
-      align-items: center;
       justify-content: center;
-      animation: floatAvatar 6s ease-in-out infinite;
+      align-items: center;
     }
-
-    @keyframes floatAvatar { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
-
-    .ring { position: absolute; border-radius: 50%; pointer-events: none; }
-    .ring-outer { inset: -14px; border: 1.5px dashed rgba(34, 211, 238, 0.45); animation: spinSlow 24s linear infinite; }
-    .ring-inner {
-      inset: -4px;
-      border: 2px solid transparent;
-      border-top-color: var(--cyan);
-      border-bottom-color: var(--teal);
-      animation: spinSlow 10s linear infinite reverse;
-    }
-
-    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
     .avatar-frame {
-      width: 256px;
-      height: 256px;
+      width: 260px;
+      height: 260px;
       border-radius: 50%;
       overflow: hidden;
       border: 3px solid rgba(34, 211, 238, 0.7);
-      box-shadow: 0 0 36px rgba(34, 211, 238, 0.35), inset 0 0 18px rgba(34, 211, 238, 0.2);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.28);
       background: #0c182c;
     }
 
-    .avatar-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
-
-    .float-chip {
-      position: absolute;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--ink);
-      background: rgba(6, 18, 36, 0.88);
-      border: 1px solid rgba(34, 211, 238, 0.45);
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-      white-space: nowrap;
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
     }
-
-    .chip-1 { top: 14px; left: -12px; color: var(--cyan); }
-    .chip-2 { bottom: 26px; right: -16px; color: #5eead4; }
 
     .section-header { margin-bottom: 2.5rem; }
     .section-label {
@@ -322,7 +247,7 @@
     }
 
     .glass-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: var(--border-glow);
       background: var(--bg-surface-hover);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 22px rgba(34, 211, 238, 0.12);
@@ -378,9 +303,6 @@
 
     .project-link:hover { gap: 0.65rem; }
 
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
     footer {
       border-top: 1px solid var(--border);
       background: rgba(4, 9, 20, 0.85);
@@ -407,8 +329,7 @@
       .hero-subtitle { margin-left: auto; margin-right: auto; }
       .cta-group { justify-content: center; }
       .avatar-stage { order: -1; }
-      .avatar-orbit { width: 230px; height: 230px; }
-      .avatar-frame { width: 205px; height: 205px; }
+      .avatar-frame { width: 210px; height: 210px; }
       .grid-3, .project-grid { grid-template-columns: 1fr; }
       nav { display: none; }
     }
@@ -419,7 +340,6 @@
   <div class="bg-grid"></div>
   <div class="bg-orb orb-1"></div>
   <div class="bg-orb orb-2"></div>
-  <canvas id="particles"></canvas>
 
   <header>
     <div class="nav-inner">
@@ -441,7 +361,6 @@
       <div>
         <div class="status-badge">● System Online · Tech Lab</div>
         <h1>哈囉，我是 <span class="gradient-text">晴天藥師</span></h1>
-        <div class="typing-line">&gt; <span id="typed"></span><span class="cursor"></span></div>
         <p class="hero-subtitle">
           一位喜歡寫程式、玩 3D 列印與探索數位工具的藥師。這裡是我把靈感、好奇心與生活日常，轉化成互動小作品的科技基地。
         </p>
@@ -453,22 +372,13 @@
       </div>
 
       <div class="avatar-stage">
-        <div class="avatar-orbit">
-          <div class="ring ring-outer"></div>
-          <div class="ring ring-inner"></div>
-          <div class="avatar-frame">
-            <picture>
-              <source srcset="avatar.webp" type="image/webp" />
-              <img src="avatar.png" alt="晴天藥師頭像" width="256" height="256" fetchpriority="high" decoding="async" />
-            </picture>
-          </div>
-          <div class="float-chip chip-1">💊 藥師日常</div>
-          <div class="float-chip chip-2">⚡ Maker × Code</div>
+        <div class="avatar-frame">
+          <img src="avatar.png" alt="晴天藥師頭像" width="260" height="260" />
         </div>
       </div>
     </section>
 
-    <section id="interests" class="reveal">
+    <section id="interests">
       <div class="section-header">
         <div class="section-label">// Interests</div>
         <h2>我的喜好與日常</h2>
@@ -518,7 +428,7 @@
       </div>
     </section>
 
-    <section id="projects" class="reveal">
+    <section id="projects">
       <div class="section-header">
         <div class="section-label">// Selected Projects</div>
         <h2>放上 GitHub 的小作品</h2>
@@ -574,91 +484,5 @@
     </div>
   </footer>
 
-  <script>
-    const phrases = [
-      "Pharmacist × Maker × Daily Notes",
-      "用藥師的視角，把靈感變成小工具",
-      "3D 列印・ESP32・互動網頁開發"
-    ];
-    let pIdx = 0, cIdx = 0, deleting = false;
-    const typedEl = document.getElementById("typed");
-
-    function typeLoop() {
-      const current = phrases[pIdx];
-      typedEl.textContent = deleting ? current.substring(0, cIdx--) : current.substring(0, cIdx++);
-      let speed = deleting ? 40 : 85;
-      if (!deleting && cIdx === current.length + 1) {
-        speed = 1800;
-        deleting = true;
-      } else if (deleting && cIdx < 0) {
-        deleting = false;
-        cIdx = 0;
-        pIdx = (pIdx + 1) % phrases.length;
-        speed = 350;
-      }
-      setTimeout(typeLoop, speed);
-    }
-    typeLoop();
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add("visible");
-      });
-    }, { threshold: 0.15 });
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-    const canvas = document.getElementById("particles");
-    const ctx = canvas.getContext("2d");
-    let width, height, dots = [];
-
-    function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resize);
-    resize();
-
-    const dotCount = Math.min(42, Math.floor(window.innerWidth / 32));
-    for (let i = 0; i < dotCount; i++) {
-      dots.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        r: Math.random() * 1.8 + 1
-      });
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i];
-        d.x += d.vx;
-        d.y += d.vy;
-        if (d.x < 0 || d.x > width) d.vx *= -1;
-        if (d.y < 0 || d.y > height) d.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(34, 211, 238, 0.7)";
-        ctx.fill();
-
-        for (let j = i + 1; j < dots.length; j++) {
-          const d2 = dots[j];
-          const dist = Math.hypot(d.x - d2.x, d.y - d2.y);
-          if (dist < 130) {
-            ctx.beginPath();
-            ctx.moveTo(d.x, d.y);
-            ctx.lineTo(d2.x, d2.y);
-            ctx.strokeStyle = `rgba(34, 211, 238, ${0.18 * (1 - dist / 130)})`;
-            ctx.lineWidth = 0.8;
-            ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(draw);
-    }
-    draw();
-  </script>
 </body>
 </html>
