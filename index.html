@@ -574,6 +574,47 @@
       transform: translateY(0);
     }
 
+    /* ===== 滑鼠跟隨科技光暈（Spotlight / Glow Cursor） ===== */
+    .cursor-spotlight {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+        rgba(34, 211, 238, 0.13),
+        rgba(16, 185, 129, 0.04) 40%,
+        transparent 75%
+      );
+      transition: opacity 0.3s ease;
+    }
+
+    /* ===== 3D 傾斜反光卡片強化 ===== */
+    .glass-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .glass-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        280px circle at var(--card-x, 50%) var(--card-y, 50%),
+        rgba(224, 242, 254, 0.18),
+        rgba(34, 211, 238, 0.08) 40%,
+        transparent 70%
+      );
+      transition: opacity 0.25s ease;
+    }
+    .glass-card:hover::after {
+      opacity: 1;
+    }
+
     /* ===== 右下角浮動音樂播放器 ===== */
     .jazz-player {
       position: fixed;
@@ -701,6 +742,7 @@
   <div class="bg-grid"></div>
   <div class="bg-orb orb-1"></div>
   <div class="bg-orb orb-2"></div>
+  <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
   <div class="meteors" aria-hidden="true">
     <span class="meteor"></span>
     <span class="meteor"></span>
@@ -1249,6 +1291,44 @@
       updateTrackUI();
       // 進頁面立即嘗試自動播放鋼琴音樂
       startMusic();
+    })();
+
+    // 5. 滑鼠跟隨科技光暈（Spotlight）
+    (() => {
+      const spotlight = document.getElementById("cursorSpotlight");
+      if (!spotlight) return;
+      document.addEventListener("pointermove", (e) => {
+        spotlight.style.setProperty("--mouse-x", `${e.clientX}px`);
+        spotlight.style.setProperty("--mouse-y", `${e.clientY}px`);
+      }, { passive: true });
+    })();
+
+    // 6. 3D 傾斜反光卡片（3D Tilt Cards）
+    (() => {
+      const cards = document.querySelectorAll(".glass-card");
+      const maxTilt = 9; // 最大傾斜角度（度）
+      cards.forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          if (e.pointerType === "touch") return; // 手機觸控時不傾斜，避免干擾捲動
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const pctX = (x / rect.width) - 0.5;
+          const pctY = (y / rect.height) - 0.5;
+          const rotateY = pctX * maxTilt * 2;
+          const rotateX = -pctY * maxTilt * 2;
+
+          card.style.setProperty("--card-x", `${x}px`);
+          card.style.setProperty("--card-y", `${y}px`);
+          card.style.transition = "border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease";
+          card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-6px)`;
+        });
+
+        card.addEventListener("pointerleave", () => {
+          card.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease";
+          card.style.transform = "";
+        });
+      });
     })();
   </script>
 </body>
