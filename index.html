@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>晴天藥師 — Pharmacist × Maker × Tech Lab</title>
-  <meta name="description" content="晴天藥師的個人 GitHub 首頁：結合藥學視角、創客手作與數位工具的科技感實驗室。" />
+  <title>晴天藥師 — MedTech × Maker × AI Lab</title>
+  <meta name="description" content="晴天藥師的個人 GitHub 首頁：結合藥學視角、創客手作與 AI 醫療科技感的數位實驗室。" />
   <style>
     :root {
       --bg: #030712;
-      --bg-surface: rgba(11, 22, 42, 0.72);
-      --bg-surface-hover: rgba(16, 34, 64, 0.88);
-      --border: rgba(34, 211, 238, 0.2);
+      --bg-surface: rgba(10, 22, 42, 0.72);
+      --bg-surface-hover: rgba(16, 36, 66, 0.88);
+      --border: rgba(34, 211, 238, 0.22);
       --border-glow: rgba(34, 211, 238, 0.65);
       --ink: #f0f9ff;
       --ink-muted: #94a3b8;
       --cyan: #22d3ee;
-      --teal: #14b8a6;
+      --emerald: #10b981;
       --blue: #3b82f6;
-      --max-w: 1080px;
+      --max-w: 1100px;
     }
 
     * { box-sizing: border-box; }
@@ -35,14 +35,14 @@
 
     a { color: inherit; text-decoration: none; }
 
-    /* ===== 背景科技動畫（網格流動 + 光暈呼吸 + 粒子連線） ===== */
+    /* ===== 背景科技動畫（網格流動 + 光暈 + 粒子 + 流星） ===== */
     .bg-grid {
       position: fixed;
       inset: 0;
       z-index: -3;
       background-image:
-        linear-gradient(rgba(34, 211, 238, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+        linear-gradient(rgba(34, 211, 238, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.055) 1px, transparent 1px);
       background-size: 46px 46px;
       mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
       -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
@@ -59,13 +59,12 @@
       border-radius: 50%;
       filter: blur(95px);
       z-index: -2;
-      opacity: 0.3;
+      opacity: 0.28;
       pointer-events: none;
       animation: floatOrb 12s ease-in-out infinite alternate;
     }
-
     .orb-1 { width: 440px; height: 440px; background: var(--cyan); top: -130px; right: -80px; }
-    .orb-2 { width: 380px; height: 380px; background: var(--blue); bottom: 6%; left: -110px; animation-delay: -5s; }
+    .orb-2 { width: 380px; height: 380px; background: var(--emerald); bottom: 8%; left: -110px; animation-delay: -5s; }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
@@ -80,6 +79,37 @@
       opacity: 0.65;
     }
 
+    /* 流星動畫層 */
+    .meteors {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .meteor {
+      position: absolute;
+      top: -10%;
+      width: 140px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.9), rgba(16, 185, 129, 0.4), transparent);
+      border-radius: 999px;
+      transform: rotate(-35deg);
+      opacity: 0;
+      animation: meteorFall 7s linear infinite;
+    }
+    .meteor:nth-child(1) { left: 18%; animation-delay: 0s; animation-duration: 6.5s; }
+    .meteor:nth-child(2) { left: 52%; animation-delay: 2.3s; animation-duration: 7.5s; }
+    .meteor:nth-child(3) { left: 82%; animation-delay: 4.1s; animation-duration: 6s; }
+    .meteor:nth-child(4) { left: 95%; animation-delay: 1.2s; animation-duration: 8.5s; }
+
+    @keyframes meteorFall {
+      0%   { transform: translate(0, 0) rotate(-35deg); opacity: 0; }
+      8%   { opacity: 0.9; }
+      35%  { transform: translate(-420px, 320px) rotate(-35deg); opacity: 0; }
+      100% { transform: translate(-420px, 320px) rotate(-35deg); opacity: 0; }
+    }
+
     /* 頂部掃描光線 */
     .scan-line {
       position: fixed;
@@ -87,12 +117,11 @@
       left: 0;
       width: 100%;
       height: 2px;
-      background: linear-gradient(90deg, transparent, var(--cyan), var(--teal), transparent);
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--emerald), transparent);
       z-index: 40;
-      opacity: 0.7;
+      opacity: 0.75;
       animation: scanMove 4s ease-in-out infinite;
     }
-
     @keyframes scanMove {
       0% { transform: translateX(-100%); }
       100% { transform: translateX(100%); }
@@ -103,7 +132,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(3, 7, 18, 0.78);
+      background: rgba(3, 7, 18, 0.8);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -132,11 +161,10 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 12px var(--cyan);
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
       animation: pulse 2s infinite;
     }
-
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(0.8); }
@@ -151,12 +179,12 @@
     section { padding: 4.5rem 0; }
 
     .hero {
-      min-height: 78vh;
+      min-height: 76vh;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
       gap: 3rem;
       align-items: center;
-      padding: 4rem 0 3.5rem;
+      padding: 4rem 0 2.5rem;
     }
 
     .status-badge {
@@ -175,7 +203,6 @@
       margin-bottom: 1.25rem;
       animation: badgeGlow 3s ease-in-out infinite alternate;
     }
-
     @keyframes badgeGlow {
       0% { box-shadow: 0 0 0 rgba(34, 211, 238, 0.1); }
       100% { box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); }
@@ -185,44 +212,48 @@
       font-size: clamp(2.3rem, 4.8vw, 3.4rem);
       line-height: 1.18;
       letter-spacing: -0.02em;
-      margin: 0 0 1.1rem;
+      margin: 0 0 0.85rem;
       font-weight: 800;
     }
 
-    /* 漸層流光標題 */
     .gradient-text {
-      background: linear-gradient(90deg, #e0f2fe 0%, #22d3ee 35%, #14b8a6 70%, #e0f2fe 100%);
+      background: linear-gradient(90deg, #e0f2fe 0%, #22d3ee 35%, #10b981 70%, #e0f2fe 100%);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       animation: shimmer 4.5s linear infinite;
     }
-
     @keyframes shimmer {
       0% { background-position: 0% center; }
       100% { background-position: 200% center; }
     }
 
-    .typing-line {
+    /* 平滑向上淡入淡出標語（無倒退刪除） */
+    .phrase-rotator {
+      position: relative;
+      height: 2rem;
+      overflow: hidden;
+      margin-bottom: 1.15rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 1rem;
+      font-size: 1.02rem;
       color: var(--cyan);
-      min-height: 1.6em;
-      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
     }
-
-    .cursor {
+    .phrase-text {
       display: inline-block;
-      width: 2px;
-      height: 1em;
-      background: var(--cyan);
-      margin-left: 2px;
-      vertical-align: middle;
-      animation: blink 0.9s infinite;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
     }
-
-    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .phrase-text.exit-up {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+    .phrase-text.enter-from-bottom {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: none;
+    }
 
     .hero-subtitle {
       font-size: 1.05rem;
@@ -246,24 +277,22 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), var(--teal));
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
       color: #04121f;
       box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
     }
-
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(34, 211, 238, 0.65); }
 
     .btn-resume {
-      border: 1px solid rgba(20, 184, 166, 0.55);
-      color: #5eead4;
-      background: rgba(20, 184, 166, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.1);
       backdrop-filter: blur(8px);
     }
-
     .btn-resume:hover {
-      background: rgba(20, 184, 166, 0.22);
-      border-color: #5eead4;
-      box-shadow: 0 0 20px rgba(20, 184, 166, 0.4);
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #6ee7b7;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
       transform: translateY(-2px);
     }
 
@@ -273,32 +302,186 @@
       background: rgba(12, 24, 44, 0.5);
       backdrop-filter: blur(8px);
     }
-
     .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
 
-    /* ===== 純粹靜態頭像（無任何動畫） ===== */
+    /* ===== 純粹靜態頭像（無旋轉、無漂浮動畫） ===== */
     .avatar-stage {
       display: flex;
       justify-content: center;
       align-items: center;
     }
-
     .avatar-frame {
       width: 260px;
       height: 260px;
       border-radius: 50%;
       overflow: hidden;
-      border: 3px solid rgba(34, 211, 238, 0.7);
+      border: 3px solid rgba(34, 211, 238, 0.72);
       box-shadow: 0 0 28px rgba(34, 211, 238, 0.25);
       background: #0c182c;
     }
-
     .avatar-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center top;
       display: block;
+    }
+
+    /* ===== AI 醫療科技筆記型電腦展示終端 ===== */
+    .laptop-section {
+      padding: 2rem 0 4rem;
+    }
+    .laptop-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .laptop-lid {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border: 2px solid #334155;
+      border-bottom: none;
+      border-radius: 18px 18px 4px 4px;
+      padding: 14px 14px 16px;
+      box-shadow: 0 0 45px rgba(34, 211, 238, 0.14);
+      position: relative;
+    }
+    .laptop-camera {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #020617;
+      border: 1px solid #475569;
+      margin: 0 auto 10px;
+      position: relative;
+    }
+    .laptop-camera::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 6px var(--emerald);
+      animation: pulse 2.2s infinite;
+    }
+    .laptop-screen {
+      background: #040c1a;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 8px;
+      padding: 1.4rem;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1.25rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .ai-core {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(14, 116, 144, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      border-radius: 10px;
+      text-align: center;
+    }
+    .ai-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 2px dashed var(--cyan);
+      display: grid;
+      place-items: center;
+      margin-bottom: 0.75rem;
+      position: relative;
+      animation: spinSlow 14s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .ai-ring-inner {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.45), rgba(16, 185, 129, 0.15));
+      border: 1px solid var(--emerald);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #f0f9ff;
+      animation: spinSlow 14s linear infinite reverse;
+    }
+    .console-right {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .console-header {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--emerald);
+      border-bottom: 1px solid rgba(34, 211, 238, 0.18);
+      padding-bottom: 0.4rem;
+    }
+    .ecg-box {
+      width: 100%;
+      height: 54px;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .ecg-path {
+      fill: none;
+      stroke: var(--emerald);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: ecgDraw 2.8s linear infinite;
+    }
+    @keyframes ecgDraw {
+      0% { stroke-dashoffset: 420; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .status-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+    }
+    .status-item {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(34, 211, 238, 0.18);
+      border-radius: 6px;
+      padding: 0.45rem 0.65rem;
+      color: var(--ink-muted);
+    }
+    .status-item strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 0.78rem;
+    }
+    .laptop-base {
+      height: 16px;
+      background: linear-gradient(180deg, #475569 0%, #1e293b 65%, #0f172a 100%);
+      border-radius: 0 0 14px 14px;
+      margin: 0 -22px;
+      position: relative;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
+    }
+    .laptop-notch {
+      width: 90px;
+      height: 5px;
+      background: #0f172a;
+      border-radius: 0 0 6px 6px;
+      margin: 0 auto;
     }
 
     /* ===== 區塊標題與卡片 ===== */
@@ -312,7 +495,6 @@
       color: var(--cyan);
       margin-bottom: 0.35rem;
     }
-
     h2 { font-size: 1.9rem; margin: 0; letter-spacing: -0.015em; }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
@@ -328,29 +510,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
-      overflow: hidden;
     }
-
-    .glass-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.08), transparent 45%);
-      opacity: 0;
-      transition: opacity 0.28s ease;
-      pointer-events: none;
-    }
-
     .glass-card:hover {
       transform: translateY(-6px);
       border-color: var(--border-glow);
       background: var(--bg-surface-hover);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 24px rgba(34, 211, 238, 0.18);
     }
-
-    .glass-card:hover::before { opacity: 1; }
-
     .card-icon {
       width: 42px;
       height: 42px;
@@ -363,7 +529,6 @@
       font-size: 1.25rem;
       margin-bottom: 1rem;
     }
-
     .glass-card h3 { font-size: 1.15rem; margin: 0 0 0.6rem; color: #f8fafc; }
     .glass-card p { margin: 0 0 1.25rem; font-size: 0.93rem; color: var(--ink-muted); }
 
@@ -376,9 +541,7 @@
       border: 1px solid rgba(34, 211, 238, 0.22);
       padding: 0.22rem 0.6rem;
       border-radius: 6px;
-      transition: background 0.2s ease, border-color 0.2s ease;
     }
-    .tag:hover { background: rgba(34, 211, 238, 0.2); border-color: var(--cyan); }
 
     .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
     .project-type {
@@ -390,7 +553,6 @@
       color: var(--cyan);
       margin-bottom: 0.5rem;
     }
-
     .project-link {
       font-size: 0.9rem;
       font-weight: 600;
@@ -400,30 +562,112 @@
       gap: 0.35rem;
       transition: gap 0.2s ease;
     }
-
     .project-link:hover { gap: 0.65rem; }
 
-    /* ===== 捲動淡入動畫 ===== */
     .reveal {
       opacity: 0;
       transform: translateY(28px);
       transition: opacity 0.75s ease, transform 0.75s ease;
     }
-
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
+    /* ===== 右下角浮動音樂播放器 ===== */
+    .jazz-player {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.85rem;
+      background: rgba(6, 18, 36, 0.86);
+      border: 1px solid rgba(34, 211, 238, 0.38);
+      border-radius: 999px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(34, 211, 238, 0.14);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      max-width: calc(100vw - 32px);
+    }
+    .jazz-player.playing {
+      border-color: rgba(16, 185, 129, 0.65);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(16, 185, 129, 0.22);
+    }
+    .jazz-toggle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      color: #03131d;
+      font-size: 0.9rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 16px;
+    }
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      background: var(--cyan);
+      border-radius: 2px;
+    }
+    .jazz-player.playing .eq-bar {
+      animation: eqBounce 0.9s ease-in-out infinite alternate;
+    }
+    .jazz-player.playing .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .jazz-player.playing .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .jazz-player.playing .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+    @keyframes eqBounce {
+      0% { height: 4px; background: var(--cyan); }
+      100% { height: 16px; background: var(--emerald); }
+    }
+    .jazz-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 118px;
+    }
+    .jazz-title { font-size: 0.76rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .jazz-sub {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.64rem;
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+    .track-switch-btn {
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: rgba(34, 211, 238, 0.08);
+      color: var(--cyan);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.28rem 0.6rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .track-switch-btn:hover { background: rgba(34, 211, 238, 0.2); color: #fff; }
+    .jazz-volume { width: 60px; accent-color: var(--cyan); cursor: pointer; }
+
     /* ===== 頁尾 ===== */
     footer {
       border-top: 1px solid var(--border);
       background: rgba(3, 7, 18, 0.85);
-      padding: 2.2rem 1.5rem;
+      padding: 2.2rem 1.5rem 5.5rem;
       font-size: 0.88rem;
       color: var(--ink-muted);
     }
-
     .footer-inner {
       max-width: var(--max-w);
       margin: 0 auto;
@@ -433,18 +677,21 @@
       flex-wrap: wrap;
       gap: 1rem;
     }
-
     .footer-links { display: flex; gap: 1.25rem; }
     .footer-links a:hover { color: var(--cyan); }
 
     @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; text-align: center; padding: 3rem 0; gap: 2.5rem; }
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 3rem 0 2rem; gap: 2rem; }
+      .phrase-rotator { justify-content: center; }
       .hero-subtitle { margin-left: auto; margin-right: auto; }
       .cta-group { justify-content: center; }
       .avatar-stage { order: -1; }
       .avatar-frame { width: 210px; height: 210px; }
+      .laptop-screen { grid-template-columns: 1fr; }
+      .laptop-base { margin: 0 -6px; }
       .grid-3, .project-grid { grid-template-columns: 1fr; }
       nav { display: none; }
+      .jazz-volume { display: none; }
     }
   </style>
 </head>
@@ -454,6 +701,12 @@
   <div class="bg-grid"></div>
   <div class="bg-orb orb-1"></div>
   <div class="bg-orb orb-2"></div>
+  <div class="meteors" aria-hidden="true">
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+  </div>
   <canvas id="particles"></canvas>
 
   <header>
@@ -463,6 +716,7 @@
         <span>晴天藥師</span>
       </a>
       <nav>
+        <a href="#ai-console">AI 醫療終端</a>
         <a href="#interests">喜好與日常</a>
         <a href="#projects">小作品與專案</a>
         <a href="resume.html">科技版履歷</a>
@@ -472,13 +726,16 @@
   </header>
 
   <main id="top">
+    <!-- Hero -->
     <section class="hero">
       <div>
-        <div class="status-badge">● System Online · Tech Lab</div>
+        <div class="status-badge">● MED-TECH SYSTEM ONLINE</div>
         <h1>哈囉，我是 <span class="gradient-text">晴天藥師</span></h1>
-        <div class="typing-line">&gt; <span id="typed"></span><span class="cursor"></span></div>
+        <div class="phrase-rotator" aria-live="polite">
+          <span class="phrase-text" id="rotatingPhrase">Pharmacist × Maker × AI Lab</span>
+        </div>
         <p class="hero-subtitle">
-          一位喜歡寫程式、玩 3D 列印與探索數位工具的藥師。這裡是我把靈感、好奇心與生活日常，轉化成互動小作品的科技基地。
+          一位喜歡寫程式、玩 3D 列印與探索數位工具的藥師。這裡是我把靈感、好奇心與生活日常，轉化成互動小作品的醫療科技基地。
         </p>
         <div class="cta-group">
           <a href="#projects" class="btn btn-primary">探索小作品 →</a>
@@ -487,14 +744,57 @@
         </div>
       </div>
 
-      <!-- 靜態頭像，無動畫，直接對應 GitHub 上的 晴天頭像.png -->
+      <!-- 靜態頭像（無旋轉、無漂浮），內建 SVG 備用圖供預覽 -->
       <div class="avatar-stage">
         <div class="avatar-frame">
-          <img src="晴天頭像.png" alt="晴天藥師頭像" width="260" height="260" />
+          <img
+            src="晴天頭像.png"
+            alt="晴天藥師頭像"
+            width="260"
+            height="260"
+            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 260 260%22><rect width=%22260%22 height=%22260%22 fill=%22%230c182c%22/><circle cx=%22130%22 cy=%22105%22 r=%2244%22 fill=%22%2322d3ee%22 opacity=%220.85%22/><path d=%22M52 230c12-46 44-68 78-68s66 22 78 68%22 fill=%22%2310b981%22 opacity=%220.75%22/><text x=%22130%22 y=%22246%22 font-size=%2214%22 fill=%22%23f0f9ff%22 text-anchor=%22middle%22 font-family=%22sans-serif%22>晴天藥師</text></svg>');"
+          />
         </div>
       </div>
     </section>
 
+    <!-- AI 醫療科技筆記型電腦展示終端 -->
+    <section id="ai-console" class="laptop-section reveal">
+      <div class="laptop-wrapper">
+        <div class="laptop-lid">
+          <div class="laptop-camera"></div>
+          <div class="laptop-screen">
+            <div class="ai-core">
+              <div class="ai-ring">
+                <div class="ai-ring-inner">MED AI</div>
+              </div>
+              <div style="font-size:0.86rem;font-weight:700;color:#f0f9ff;">AI 醫療輔助核心</div>
+              <div style="font-size:0.72rem;color:#6ee7b7;font-family:monospace;margin-top:0.2rem;">● CORE ONLINE</div>
+            </div>
+            <div class="console-right">
+              <div class="console-header">
+                <span>AI-MED WORKSTATION v2.6</span>
+                <span>ECG · LIVE</span>
+              </div>
+              <div class="ecg-box" aria-hidden="true">
+                <svg viewBox="0 0 420 54" width="100%" height="100%" preserveAspectRatio="none">
+                  <path class="ecg-path" d="M0 28 L60 28 L72 18 L84 36 L98 28 L140 28 L152 28 L162 8 L174 48 L186 16 L196 28 L250 28 L262 18 L274 36 L288 28 L330 28 L342 8 L354 48 L366 16 L376 28 L420 28" />
+                </svg>
+              </div>
+              <div class="status-list">
+                <div class="status-item"><strong>MEDCARE IOT</strong>智慧藥盒同步連線</div>
+                <div class="status-item"><strong>CPOE LAB</strong>互動處方模擬就緒</div>
+                <div class="status-item"><strong>RX TOOLKIT</strong>用藥檢視輔助模組</div>
+                <div class="status-item"><strong>MAKER NODE</strong>3D 列印 × ESP32</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="laptop-base"><div class="laptop-notch"></div></div>
+      </div>
+    </section>
+
+    <!-- Interests -->
     <section id="interests" class="reveal">
       <div class="section-header">
         <div class="section-label">// Interests</div>
@@ -545,6 +845,7 @@
       </div>
     </section>
 
+    <!-- Projects -->
     <section id="projects" class="reveal">
       <div class="section-header">
         <div class="section-label">// Selected Projects</div>
@@ -601,87 +902,92 @@
     </div>
   </footer>
 
+  <!-- 右下角雙曲目氛圍音樂播放器 -->
+  <div class="jazz-player" id="jazzPlayer" role="region" aria-label="背景音樂播放器">
+    <button class="jazz-toggle" id="jazzToggle" type="button" aria-label="播放或暫停音樂">▶</button>
+    <div class="eq-bars" aria-hidden="true">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </div>
+    <div class="jazz-info">
+      <span class="jazz-title" id="jazzStatus">點擊播放：卡農變奏 ♫</span>
+      <span class="jazz-sub" id="jazzSub">Canon Ambient · D–A–Bm–F#m</span>
+    </div>
+    <button class="track-switch-btn" id="trackSwitchBtn" type="button" aria-label="切換背景音樂曲目">切換曲目 ↻</button>
+    <input class="jazz-volume" id="jazzVolume" type="range" min="0" max="1" step="0.02" value="0.5" aria-label="音量調整" />
+  </div>
+
   <script>
-    // 1. 動態打字機標語
+    // 1. 平滑向上淡入淡出標語（無倒退刪除）
     const phrases = [
-      "Pharmacist × Maker × Daily Notes",
+      "Pharmacist × Maker × AI Lab",
       "用藥師的視角，把靈感變成小工具",
       "3D 列印・ESP32・互動網頁開發"
     ];
-    let pIdx = 0, cIdx = 0, deleting = false;
-    const typedEl = document.getElementById("typed");
-
-    function typeLoop() {
-      const current = phrases[pIdx];
-      typedEl.textContent = deleting ? current.substring(0, cIdx--) : current.substring(0, cIdx++);
-      let speed = deleting ? 38 : 80;
-      if (!deleting && cIdx === current.length + 1) {
-        speed = 1800;
-        deleting = true;
-      } else if (deleting && cIdx < 0) {
-        deleting = false;
-        cIdx = 0;
+    let pIdx = 0;
+    const phraseEl = document.getElementById("rotatingPhrase");
+    setInterval(() => {
+      phraseEl.classList.add("exit-up");
+      setTimeout(() => {
         pIdx = (pIdx + 1) % phrases.length;
-        speed = 320;
-      }
-      setTimeout(typeLoop, speed);
-    }
-    typeLoop();
+        phraseEl.textContent = phrases[pIdx];
+        phraseEl.classList.remove("exit-up");
+        phraseEl.classList.add("enter-from-bottom");
+        void phraseEl.offsetWidth;
+        phraseEl.classList.remove("enter-from-bottom");
+      }, 550);
+    }, 3400);
 
     // 2. 捲動淡入動畫
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) entry.target.classList.add("visible");
       });
-    }, { threshold: 0.14 });
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-    // 3. 科技感粒子連線背景
+    // 3. 粒子連線背景
     const canvas = document.getElementById("particles");
     const ctx = canvas.getContext("2d");
     let width, height, dots = [];
-
     function resize() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
     }
     window.addEventListener("resize", resize);
     resize();
-
-    const dotCount = Math.min(48, Math.floor(window.innerWidth / 28));
+    const dotCount = Math.min(44, Math.floor(window.innerWidth / 30));
     for (let i = 0; i < dotCount; i++) {
       dots.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.55,
-        vy: (Math.random() - 0.5) * 0.55,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
         r: Math.random() * 1.8 + 1
       });
     }
-
     function draw() {
       ctx.clearRect(0, 0, width, height);
       for (let i = 0; i < dots.length; i++) {
         const d = dots[i];
-        d.x += d.vx;
-        d.y += d.vy;
+        d.x += d.vx; d.y += d.vy;
         if (d.x < 0 || d.x > width) d.vx *= -1;
         if (d.y < 0 || d.y > height) d.vy *= -1;
-
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(34, 211, 238, 0.8)";
+        ctx.fillStyle = "rgba(34, 211, 238, 0.75)";
         ctx.fill();
-
         for (let j = i + 1; j < dots.length; j++) {
           const d2 = dots[j];
           const dist = Math.hypot(d.x - d2.x, d.y - d2.y);
-          if (dist < 140) {
+          if (dist < 135) {
             ctx.beginPath();
             ctx.moveTo(d.x, d.y);
             ctx.lineTo(d2.x, d2.y);
-            ctx.strokeStyle = `rgba(34, 211, 238, ${0.22 * (1 - dist / 140)})`;
-            ctx.lineWidth = 0.85;
+            ctx.strokeStyle = `rgba(34, 211, 238, ${0.2 * (1 - dist / 135)})`;
+            ctx.lineWidth = 0.8;
             ctx.stroke();
           }
         }
@@ -689,6 +995,261 @@
       requestAnimationFrame(draw);
     }
     draw();
+
+    // 4. Web Audio API 雙曲目氛圍音樂播放器
+    (() => {
+      const playerEl = document.getElementById("jazzPlayer");
+      const toggleBtn = document.getElementById("jazzToggle");
+      const switchBtn = document.getElementById("trackSwitchBtn");
+      const statusEl = document.getElementById("jazzStatus");
+      const subEl = document.getElementById("jazzSub");
+      const volumeSlider = document.getElementById("jazzVolume");
+
+      const TRACKS = [
+        { id: "canon", shortName: "卡農變奏", sub: "Canon Ambient · D–A–Bm–F#m", bpm: 72 },
+        { id: "jazz", shortName: "溫潤爵士", sub: "Lounge Jazz · Dm9–G13–Cmaj9", bpm: 76 }
+      ];
+      let currentTrackIdx = 0;
+      let audioCtx = null, masterGain = null, delayNode = null, delayFeedback = null, noiseBuffer = null;
+      let isPlaying = false, stepTimer = null, barIndex = 0;
+
+      const canonChords = [
+        [293.66, 369.99, 440.00], [220.00, 277.18, 329.63], [246.94, 293.66, 369.99], [185.00, 220.00, 277.18],
+        [196.00, 246.94, 293.66], [293.66, 369.99, 440.00], [196.00, 246.94, 293.66], [220.00, 277.18, 329.63]
+      ];
+      const canonBass = [146.83, 110.00, 123.47, 92.50, 98.00, 73.42, 98.00, 110.00];
+      const canonMelody = [
+        [739.99, 659.25, 587.33, 554.37], [493.88, 440.00, 493.88, 554.37],
+        [587.33, 554.37, 493.88, 440.00], [392.00, 369.99, 392.00, 440.00],
+        [493.88, 587.33, 659.25, 739.99], [587.33, 440.00, 587.33, 659.25],
+        [783.99, 739.99, 659.25, 587.33], [659.25, 554.37, 440.00, 659.25]
+      ];
+
+      const jazzChords = [
+        [293.66, 349.23, 440.00, 523.25, 659.25],
+        [196.00, 329.63, 349.23, 440.00, 493.88],
+        [261.63, 329.63, 392.00, 493.88, 587.33],
+        [220.00, 277.18, 392.00, 466.16, 554.37]
+      ];
+      const jazzBassLines = [
+        [146.83, 164.81, 174.61, 196.00], [98.00, 123.47, 130.81, 138.59],
+        [130.81, 110.00, 98.00, 110.00], [110.00, 123.47, 130.81, 138.59]
+      ];
+
+      function initAudio() {
+        if (audioCtx) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(volumeSlider.value) * 0.45;
+        masterGain.connect(audioCtx.destination);
+
+        delayNode = audioCtx.createDelay(1.0);
+        delayNode.delayTime.value = 0.34;
+        delayFeedback = audioCtx.createGain();
+        delayFeedback.gain.value = 0.24;
+        delayNode.connect(delayFeedback);
+        delayFeedback.connect(delayNode);
+        delayNode.connect(masterGain);
+
+        const bufferSize = audioCtx.sampleRate * 0.5;
+        noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+      }
+
+      function playPianoNote(freq, startTime, duration, vol = 0.14) {
+        const osc = audioCtx.createOscillator();
+        const overtone = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+        const overtoneGain = audioCtx.createGain();
+
+        osc.type = "sine"; osc.frequency.setValueAtTime(freq, startTime);
+        overtone.type = "triangle"; overtone.frequency.setValueAtTime(freq * 2, startTime);
+        overtoneGain.gain.value = 0.18;
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(2200, startTime);
+        filter.frequency.exponentialRampToValueAtTime(650, startTime + duration);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.exponentialRampToValueAtTime(vol, startTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(vol * 0.35, startTime + 0.35);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        osc.connect(filter); overtone.connect(overtoneGain); overtoneGain.connect(filter);
+        filter.connect(gain); gain.connect(masterGain); gain.connect(delayNode);
+        osc.start(startTime); overtone.start(startTime);
+        osc.stop(startTime + duration + 0.05); overtone.stop(startTime + duration + 0.05);
+      }
+
+      function playWarmPad(freqs, startTime, duration) {
+        freqs.forEach((freq) => {
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle"; osc.frequency.setValueAtTime(freq, startTime);
+          filter.type = "lowpass"; filter.frequency.setValueAtTime(750, startTime);
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.055, startTime + 0.45);
+          gain.gain.exponentialRampToValueAtTime(0.035, startTime + duration - 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+          osc.connect(filter); filter.connect(gain); gain.connect(masterGain);
+          osc.start(startTime); osc.stop(startTime + duration + 0.05);
+        });
+      }
+
+      function playJazzChord(freqs, startTime, duration) {
+        freqs.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle"; osc.frequency.setValueAtTime(freq, startTime);
+          filter.type = "lowpass"; filter.frequency.setValueAtTime(1150, startTime);
+          const noteStart = startTime + idx * 0.025;
+          gain.gain.setValueAtTime(0.0001, noteStart);
+          gain.gain.exponentialRampToValueAtTime(0.11, noteStart + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.045, noteStart + duration * 0.55);
+          gain.gain.exponentialRampToValueAtTime(0.0001, noteStart + duration);
+          osc.connect(filter); filter.connect(gain); gain.connect(masterGain);
+          osc.start(noteStart); osc.stop(noteStart + duration + 0.05);
+        });
+      }
+
+      function playBass(freq, startTime, duration, vol = 0.28) {
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(freq, startTime);
+        filter.type = "lowpass"; filter.frequency.setValueAtTime(340, startTime);
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.exponentialRampToValueAtTime(vol, startTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+        osc.connect(filter); filter.connect(gain); gain.connect(masterGain);
+        osc.start(startTime); osc.stop(startTime + duration + 0.05);
+      }
+
+      function playBrush(startTime, volume = 0.05, duration = 0.14) {
+        const src = audioCtx.createBufferSource();
+        src.buffer = noiseBuffer;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass"; filter.frequency.setValueAtTime(3200, startTime); filter.Q.setValueAtTime(1.1, startTime);
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+        src.connect(filter); filter.connect(gain); gain.connect(masterGain);
+        src.start(startTime); src.stop(startTime + duration + 0.02);
+      }
+
+      function updateTrackUI() {
+        const track = TRACKS[currentTrackIdx];
+        subEl.textContent = track.sub;
+        statusEl.textContent = isPlaying ? `${track.shortName}（鋼琴）播放中 ♫` : `輕點畫面即自動播放 ♫`;
+      }
+
+      function scheduleBar() {
+        if (!isPlaying || !audioCtx) return;
+        const track = TRACKS[currentTrackIdx];
+        const beatSec = 60 / track.bpm;
+        const now = audioCtx.currentTime + 0.05;
+
+        if (track.id === "canon") {
+          // 鋼琴左手伴奏（柔和琶音分解和弦）
+          const chord = canonChords[barIndex % canonChords.length];
+          playPianoNote(canonBass[barIndex % canonBass.length], now, beatSec * 3.8, 0.14);
+          chord.forEach((freq, idx) => {
+            playPianoNote(freq, now + (idx * 0.5 + 0.5) * beatSec, beatSec * 2.2, 0.085);
+          });
+          // 鋼琴右手主旋律
+          canonMelody[barIndex % canonMelody.length].forEach((freq, beat) => {
+            playPianoNote(freq, now + beat * beatSec, beatSec * 1.5, 0.15);
+          });
+        } else {
+          // 鋼琴版溫潤爵士（左手根音 + 右手輕柔柱式和弦）
+          const chord = jazzChords[barIndex % jazzChords.length];
+          chord.forEach((freq, idx) => {
+            playPianoNote(freq, now + idx * 0.02, beatSec * 2.4, 0.085);
+            playPianoNote(freq, now + beatSec * 2.6 + idx * 0.02, beatSec * 1.5, 0.07);
+          });
+          jazzBassLines[barIndex % jazzBassLines.length].forEach((freq, beat) => {
+            playPianoNote(freq, now + beat * beatSec, beatSec * 1.1, 0.14);
+          });
+        }
+        barIndex++;
+        stepTimer = setTimeout(scheduleBar, beatSec * 4 * 1000);
+      }
+
+      async function startMusic() {
+        if (isPlaying) return;
+        initAudio();
+        try {
+          if (audioCtx.state === "suspended") await audioCtx.resume();
+        } catch (err) {
+          // 瀏覽器阻擋自動播放時，等待使用者首次互動
+        }
+        if (audioCtx.state === "running") {
+          isPlaying = true;
+          playerEl.classList.add("playing");
+          toggleBtn.textContent = "❚❚";
+          updateTrackUI();
+          scheduleBar();
+          removeUnlockListeners();
+        }
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        clearTimeout(stepTimer);
+        playerEl.classList.remove("playing");
+        toggleBtn.textContent = "▶";
+        updateTrackUI();
+      }
+
+      // 若瀏覽器阻擋一進頁面自動播放，於首次點擊或滑動時自動啟動
+      const unlockEvents = ["click", "touchstart", "keydown"];
+      function onFirstInteract() {
+        if (!isPlaying) startMusic();
+      }
+      function removeUnlockListeners() {
+        unlockEvents.forEach((evt) => document.removeEventListener(evt, onFirstInteract));
+      }
+      unlockEvents.forEach((evt) => document.addEventListener(evt, onFirstInteract, { passive: true }));
+
+      toggleBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (!isPlaying) {
+          await startMusic();
+        } else {
+          stopMusic();
+        }
+      });
+
+      switchBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        currentTrackIdx = (currentTrackIdx + 1) % TRACKS.length;
+        barIndex = 0;
+        clearTimeout(stepTimer);
+        updateTrackUI();
+        if (isPlaying) {
+          initAudio();
+          if (audioCtx.state === "suspended") await audioCtx.resume();
+          scheduleBar();
+        } else {
+          await startMusic();
+        }
+      });
+
+      volumeSlider.addEventListener("input", (e) => {
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(parseFloat(e.target.value) * 0.45, audioCtx.currentTime, 0.04);
+        }
+      });
+
+      updateTrackUI();
+      // 進頁面立即嘗試自動播放鋼琴音樂
+      startMusic();
+    })();
   </script>
 </body>
 </html>
