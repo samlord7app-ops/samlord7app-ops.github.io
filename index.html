@@ -269,39 +269,6 @@
       color: var(--cyan);
     }
 
-    .route-switcher {
-      display: inline-flex;
-      padding: 3px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid var(--border-subtle);
-      gap: 2px;
-    }
-
-    .route-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      white-space: nowrap;
-    }
-
-    .route-btn:hover {
-      color: var(--text-primary);
-    }
-
-    .route-btn.active {
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(20, 184, 166, 0.24));
-      color: #e0f2fe;
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      box-shadow: 0 0 12px rgba(34, 211, 238, 0.16);
-    }
-
     /* =========================================
        Hero 主視覺區（無頭像極簡置中）
        ========================================= */
@@ -891,10 +858,6 @@
           <a href="resume.html">科技版履歷</a>
           <a href="https://github.com/samlord7app-ops" target="_blank" rel="noopener">GitHub</a>
         </nav>
-        <div class="route-switcher" role="group" aria-label="背景風格切換">
-          <button type="button" class="route-btn" id="btnRouteA">路線 A · 極簡</button>
-          <button type="button" class="route-btn active" id="btnRouteB">路線 B · 全息</button>
-        </div>
       </div>
     </div>
   </header>
@@ -1132,7 +1095,7 @@
   </div>
 
   <script>
-    // 1. 路線 A / 路線 B 即時切換（預設啟用路線 B）
+    // 1. 標語平滑向上淡入淡出輪播
     (() => {
       const btnA = document.getElementById("btnRouteA");
       const btnB = document.getElementById("btnRouteB");
