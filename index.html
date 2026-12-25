@@ -3,31 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>晴天藥師 — 資訊協調藥師 · 醫療資訊與數位實驗室</title>
+  <title>晴天藥師 — 資訊協調藥師數位實驗室</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-blue: #042152;
-      --bg-blue-deep: #021436;
-      --bg-card: rgba(6, 36, 84, 0.52);
-      --bg-card-hover: rgba(10, 48, 108, 0.68);
-      --border-subtle: rgba(125, 211, 252, 0.22);
-      --border-bright: rgba(56, 189, 248, 0.55);
+      --bg-card: rgba(6, 38, 92, 0.58);
+      --bg-card-hover: rgba(10, 52, 120, 0.72);
+      --border-subtle: rgba(125, 211, 252, 0.2);
+      --border-bright: rgba(34, 211, 238, 0.55);
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --accent-cyan: #22d3ee;
       --accent-sky: #38bdf8;
       --accent-teal: #2dd4bf;
-      --radius-lg: 22px;
-      --radius-md: 16px;
+      --radius-lg: 20px;
       --radius-pill: 999px;
-      --shadow-card: 0 18px 45px rgba(2, 16, 44, 0.42);
+      --shadow-card: 0 12px 32px rgba(2, 16, 44, 0.35);
     }
 
     * {
@@ -280,26 +275,27 @@
       margin-bottom: 16px;
     }
 
-    /* 晴天藥師：由「晴」字往後流光漸層 */
+    /* 晴天藥師：由「晴」字往後流光漸層（高對比明顯光帶） */
     .accent {
       background: linear-gradient(
         90deg,
-        #22d3ee 0%,
-        #38bdf8 25%,
-        #e0f2fe 50%,
-        #2dd4bf 75%,
-        #22d3ee 100%
+        #0ea5e9 0%,
+        #22d3ee 28%,
+        #ffffff 48%,
+        #2dd4bf 62%,
+        #0ea5e9 100%
       );
-      background-size: 220% auto;
+      background-size: 240% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: shine-left-to-right 4.2s linear infinite;
+      animation: shine-left-to-right 3.2s linear infinite;
+      filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.25));
     }
 
     @keyframes shine-left-to-right {
-      0% { background-position: 200% center; }
-      100% { background-position: 0% center; }
+      0% { background-position: 100% center; }
+      100% { background-position: -140% center; }
     }
 
     .hero-subtitle {
@@ -307,6 +303,13 @@
       font-weight: 600;
       color: #7dd3fc;
       margin-bottom: 14px;
+      min-height: 1.8em;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .hero-subtitle.fade-out {
+      opacity: 0;
+      transform: translateY(-6px);
     }
 
     .hero-desc {
@@ -687,7 +690,7 @@
       </div>
 
       <h1>哈囉，我是 <span class="accent">晴天藥師</span></h1>
-      <p class="hero-subtitle">資訊協調藥師 · 用臨床視角打造智慧醫療工具</p>
+      <p class="hero-subtitle" id="rotatingSubtitle">資訊協調藥師 · 用臨床視角打造智慧醫療工具</p>
       <p class="hero-desc">
         專注於 RxNorm 編碼、藥品開立品質管控與臨床決策支援系統整合。把繁瑣的臨床用藥流程與資料標準化需求，打造成清晰實用的數位實驗室。
       </p>
@@ -809,6 +812,27 @@
   </div>
 
   <script>
+    // 中間藍字標語自動輪播
+    (function () {
+      const subtitleEl = document.getElementById("rotatingSubtitle");
+      if (!subtitleEl) return;
+      const phrases = [
+        "資訊協調藥師 · 用臨床視角打造智慧醫療工具",
+        "專注 RxNorm 編碼 · 打造互通的藥學資訊標準",
+        "強化藥品開立品質管控 · 守護每一張處方安全",
+        "結合臨床決策支援 (CDS) · 讓用藥流程更俐落"
+      ];
+      let idx = 0;
+      setInterval(() => {
+        subtitleEl.classList.add("fade-out");
+        setTimeout(() => {
+          idx = (idx + 1) % phrases.length;
+          subtitleEl.textContent = phrases[idx];
+          subtitleEl.classList.remove("fade-out");
+        }, 450);
+      }, 3600);
+    })();
+
     // 年份與即時台灣時鐘
     (function () {
       const yearEl = document.getElementById("yearNow");
@@ -996,7 +1020,6 @@
         else updateUI();
       });
 
-      // 盡可能一開網頁就自動播放；若瀏覽器阻擋，於移動滑鼠、點擊、觸控、按鍵時立刻嘗試啟動
       function removeUnlockListeners() {
         window.removeEventListener("mousemove", unlockAudio);
         window.removeEventListener("pointermove", unlockAudio);
